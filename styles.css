@@ -862,3 +862,91 @@ tbody th { color: var(--ink); font-weight: 500; }
   .who-table thead th:first-child { width: 32%; }
   .library-panel, .run-box { padding: 16px; }
 }
+.case-columns.no-photo { grid-template-columns: minmax(0, 1fr); }
+.case-summary.no-photo { max-width: 760px; margin-left: auto; margin-right: auto; }
+@media (min-width: 901px) {
+  .case-columns.no-photo > .case-timeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+  .case-columns.no-photo > .case-timeline > li { display: block; padding-bottom: 0; }
+  .case-columns.no-photo > .case-timeline > li::before { display: none; }
+  .case-columns.no-photo > .case-timeline .step-number { margin-bottom: 12px; }
+}
+:root {
+  --glow-blue: 0,124,240;
+  --glow-purple: 121,40,202;
+  --glow-yellow: 249,203,40;
+  --glow-pink: 255,0,128;
+  --wash-size: 60% 640px;
+  --wash-size-sm: 45% 520px;
+  --head-size: 44% 300px;
+  --head-size-sm: 36% 260px;
+}
+
+#how, #what-changes {
+  background:
+    radial-gradient(var(--wash-size) at 100% 0%, rgba(var(--glow-yellow),0.28), transparent 72%),
+    radial-gradient(var(--wash-size-sm) at 78% 0%, rgba(var(--glow-pink),0.10), transparent 70%),
+    radial-gradient(var(--wash-size) at 0% 100%, rgba(var(--glow-blue),0.18), transparent 72%),
+    var(--bg-alt);
+}
+
+#case, #part-1, #library {
+  background:
+    radial-gradient(var(--wash-size) at 0% 0%, rgba(var(--glow-purple),0.18), transparent 72%),
+    radial-gradient(var(--wash-size-sm) at 24% 0%, rgba(var(--glow-blue),0.12), transparent 70%),
+    radial-gradient(var(--wash-size) at 100% 100%, rgba(var(--glow-pink),0.13), transparent 72%),
+    var(--bg-alt);
+}
+
+#roadmap, #compute {
+  background:
+    radial-gradient(var(--wash-size) at 100% 0%, rgba(var(--glow-blue),0.20), transparent 72%),
+    radial-gradient(var(--wash-size) at 0% 100%, rgba(var(--glow-yellow),0.26), transparent 72%),
+    var(--bg-alt);
+}
+
+.case-page-head {
+  position: relative;
+  background:
+    radial-gradient(var(--head-size) at 12% 0%, rgba(var(--glow-blue),0.24), transparent 72%),
+    radial-gradient(var(--head-size) at 50% 0%, rgba(var(--glow-purple),0.16), transparent 72%),
+    radial-gradient(var(--head-size) at 88% 0%, rgba(var(--glow-yellow),0.28), transparent 72%),
+    radial-gradient(var(--head-size-sm) at 70% 0%, rgba(var(--glow-pink),0.12), transparent 72%),
+    var(--bg);
+}
+
+.case-page-head::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 420px;
+  max-height: 100%;
+  pointer-events: none;
+      background-image: linear-gradient(#ebebeb 1px, transparent 1px), linear-gradient(90deg, #ebebeb 1px, transparent 1px);
+      background-size: 64px 64px;
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.7), transparent);
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.7), transparent);
+}
+
+.case-page-head > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.contact {
+  background:
+    radial-gradient(55% 130% at 12% 0%, rgba(var(--glow-blue),0.36), transparent 70%),
+    radial-gradient(50% 130% at 88% 100%, rgba(var(--glow-purple),0.38), transparent 70%),
+    radial-gradient(35% 90% at 62% 0%, rgba(var(--glow-pink),0.18), transparent 70%),
+    var(--bg-dark);
+}
+
+@media (max-width: 600px) {
+  :root {
+    --wash-size: 90% 420px;
+    --wash-size-sm: 70% 340px;
+    --head-size: 70% 240px;
+    --head-size-sm: 60% 200px;
+  }
+}
